@@ -16,7 +16,7 @@ import java.util.Set;
 public class Kid {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // popraw test
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String firstName;
     private String lastName;
