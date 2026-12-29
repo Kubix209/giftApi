@@ -1,6 +1,6 @@
 package com.example.giftapi.gift;
 
-import com.example.giftapi.gift.dto.CreateGiftCommand;
+import com.example.giftapi.gift.dto.AddGiftCommand;
 import com.example.giftapi.gift.dto.GiftDto;
 import com.example.giftapi.gift.dto.UpdateGiftCommand;
 import com.example.giftapi.gift.model.Gift;
@@ -36,15 +36,15 @@ public class GiftService {
     }
 
     @Transactional
-    public GiftDto save(Long kidId, CreateGiftCommand command) {
+    public GiftDto addGift(Long kidId, AddGiftCommand command) {
         Kid kid = kidRepository.findWithLockById(kidId).orElseThrow(() -> new EntityNotFoundException(
                 "Kid with id " + kidId + " does not exist"));
 
         if (giftRepository.countByKidId(kidId) >= 3) {
             throw new IllegalStateException("Kid already has 3 gifts");
-        }
-
-        Gift gift = CreateGiftCommand.toEntity(command, kid);
+        }// aspekt gubienia danych z blokadami popczytaj przy duzym natezeniu danych jaka jest roznica w uzyciu tych blokad i ktora zn ich jest podatna na gubienie danych
+        // skonsultuj to z chatem i ciekawe czy powie tak jak adi pessimistic -> optimistic
+        Gift gift = AddGiftCommand.toEntity(command, kid);
         Gift savedGift = giftRepository.save(gift);
 
         return GiftDto.fromEntity(savedGift);

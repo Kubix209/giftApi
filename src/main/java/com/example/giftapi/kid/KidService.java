@@ -51,7 +51,7 @@ public class KidService {
     public void deleteById(Long id) {
         Kid kid = findEntityById(id);
         giftRepository.deleteAllByKidId(id);
-        kidRepository.deleteById(kid.getId());
+        kidRepository.deleteById(kid.getId()); // jest cos takiego jak cascade delete i zastosuj to tutaj (parametr cascade w adnotacji okreslajacej relacje)
     }
 
     private Kid findEntityById(Long id) {
